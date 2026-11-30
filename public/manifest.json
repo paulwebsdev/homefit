@@ -1,0 +1,10 @@
+{
+  "name": "HomeFit — Personal Fitness Coach",
+  "short_name": "HomeFit",
+  "description": "Guided workouts, smart timers and a motivating voice coach.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f2",
+  "theme_color": "#101a16",
+  "icons": []
+}
