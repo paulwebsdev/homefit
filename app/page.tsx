@@ -51,6 +51,29 @@ const programs = [
   {name:"Muscle Foundation",goal:"Build muscle",days:30,level:"Intermediate",description:"A structured strength-focused programme."},
   {name:"Active Fat-Loss Plan",goal:"Lose body fat",days:30,level:"Beginner",description:"Combine manageable strength and cardio sessions."},
 ];
+type Challenge = {id:string;name:string;days:number;focus:string;description:string;plans:Record<string,string[][]>};
+const challenges:Challenge[] = [
+ {id:"sixpack",name:"Six-Pack Builder",days:5,focus:"Abs & core",description:"Upper abs, lower abs, obliques and total core strength.",plans:{
+ Beginner:[["Crunches","Dead Bug","Plank"],["Reverse Crunch","Glute Bridges","Dead Bug"],["Bicycle Crunch","Side Plank","Standing Quad Stretch"],["Plank","Dead Bug","Glute Bridges"],["Crunches","Reverse Crunch","Bicycle Crunch"]],
+ Intermediate:[["Crunches","Reverse Crunch","Plank","Dead Bug"],["Bicycle Crunch","Reverse Crunch","Mountain Climbers"],["Side Plank","Bicycle Crunch","Plank"],["Mountain Climbers","Dead Bug","Reverse Crunch"],["Crunches","Bicycle Crunch","Side Plank","Plank"]],
+ Advanced:[["Bicycle Crunch","Reverse Crunch","Plank","Mountain Climbers"],["Reverse Crunch","Side Plank","Mountain Climbers","Plank"],["Bicycle Crunch","Plank","Burpees"],["Mountain Climbers","Reverse Crunch","Side Plank","Plank"],["Bicycle Crunch","Reverse Crunch","Mountain Climbers","Plank"]]
+ }},
+ {id:"fullbody",name:"Full-Body Starter",days:5,focus:"Whole body",description:"A balanced challenge for legs, chest, arms and core.",plans:{
+ Beginner:[["Bodyweight Squats","Wall Push-ups","Glute Bridges"],["Reverse Lunges","Arm Circles","Dead Bug"],["Incline Push-ups","Bodyweight Squats","Plank"],["Glute Bridges","Calf Raises","Standing Quad Stretch"],["Bodyweight Squats","Wall Push-ups","Mountain Climbers"]],
+ Intermediate:[["Bodyweight Squats","Push-ups","Glute Bridges","Plank"],["Reverse Lunges","Dumbbell Bent-Over Row","Mountain Climbers"],["Push-ups","Dumbbell Shoulder Press","Bodyweight Squats"],["Step-back Lunges","Glute Bridges","Side Plank"],["Burpees","Push-ups","Bodyweight Squats","Plank"]],
+ Advanced:[["Burpees","Push-ups","Bulgarian Split Squat","Plank"],["Pike Push-ups","Reverse Lunges","Mountain Climbers"],["Burpees","Bodyweight Squats","Side Plank"],["Bulgarian Split Squat","Push-ups","Mountain Climbers"],["Burpees","Pike Push-ups","Plank","Bicycle Crunch"]]
+ }},
+ {id:"strength",name:"Strength Builder",days:5,focus:"Strength",description:"Build strength with upper- and lower-body sessions.",plans:{
+ Beginner:[["Wall Push-ups","Bodyweight Squats","Glute Bridges"],["Incline Push-ups","Reverse Lunges","Calf Raises"],["Dead Bug","Plank","Standing Hip Hinge"],["Wall Push-ups","Bodyweight Squats","Glute Bridges"],["Incline Push-ups","Reverse Lunges","Superman Hold"]],
+ Intermediate:[["Push-ups","Bodyweight Squats","Dumbbell Bent-Over Row"],["Dumbbell Shoulder Press","Reverse Lunges","Plank"],["Glute Bridges","Dumbbell Bent-Over Row","Side Plank"],["Push-ups","Bulgarian Split Squat","Standing Hip Hinge"],["Dumbbell Shoulder Press","Bodyweight Squats","Mountain Climbers"]],
+ Advanced:[["Push-ups","Pike Push-ups","Bulgarian Split Squat"],["Burpees","Dumbbell Shoulder Press","Reverse Lunges"],["Push-ups","Dumbbell Bent-Over Row","Plank"],["Bulgarian Split Squat","Pike Push-ups","Glute Bridges"],["Burpees","Push-ups","Mountain Climbers","Plank"]]
+ }},
+ {id:"stamina",name:"Stamina & Cardio",days:5,focus:"Cardio",description:"Improve endurance with manageable cardio intervals.",plans:{
+ Beginner:[["Jumping Jacks","Bodyweight Squats","Standing Quad Stretch"],["High Knees","Arm Circles","Glute Bridges"],["Jumping Jacks","Mountain Climbers","Dead Bug"],["Reverse Lunges","Bodyweight Squats","Standing Quad Stretch"],["Jumping Jacks","High Knees","Plank"]],
+ Intermediate:[["Jumping Jacks","High Knees","Mountain Climbers"],["Burpees","Bodyweight Squats","Plank"],["High Knees","Mountain Climbers","Reverse Lunges"],["Jumping Jacks","Burpees","Glute Bridges"],["High Knees","Mountain Climbers","Burpees"]],
+ Advanced:[["Burpees","High Knees","Mountain Climbers"],["Jumping Jacks","Burpees","Reverse Lunges"],["Mountain Climbers","Burpees","Plank"],["High Knees","Jumping Jacks","Burpees"],["Burpees","Mountain Climbers","High Knees","Plank"]]
+ }}
+];
 const exerciseNotes:Record<string,{setup:string;movement:string;breathing:string;avoid:string;easier:string;harder:string}> = {
   "Crunches":{setup:"Lie on your back. Bend your knees, place feet flat and rest fingertips lightly beside your head.",movement:"Gently lift your shoulder blades. Keep your chin relaxed and lower slowly; your lower back stays on the mat.",breathing:"Breathe out as you curl up; breathe in as you lower.",avoid:"Do not pull your head forward or swing your body.",easier:"Lift only your head and shoulders a little.",harder:"Pause for two seconds at the top or slow each repetition."},
   "Plank":{setup:"Place forearms on the floor with elbows below shoulders. Extend your legs and set feet hip-width apart.",movement:"Brace your stomach and squeeze your glutes. Keep ears, shoulders, hips and ankles in one line.",breathing:"Keep breathing steadily; do not hold your breath.",avoid:"Do not let your hips sag or rise too high.",easier:"Keep your knees on the floor while maintaining a straight line from knees to head.",harder:"Build the hold gradually or try shoulder taps only when stable."},
@@ -103,8 +126,10 @@ export default function Home() {
   const [equipmentFilter,setEquipmentFilter] = useState("All equipment");
   const [goal,setGoal] = useState("Get stronger");
   const [program,setProgram] = useState(programs[1].name);
-  const [voiceOn,setVoiceOn] = useState(false);
   const [seconds,setSeconds] = useState(30);
+  const [restDuration,setRestDuration] = useState(15);
+  const [sessionName,setSessionName] = useState("Guided workout");
+  const [challengeLevels,setChallengeLevels] = useState<Record<string,string>>({});
   const [timerOn,setTimerOn] = useState(false);
   const [selectedExercise,setSelectedExercise] = useState<Exercise | null>(null);
   const [playerList,setPlayerList] = useState<Exercise[]>([]);
@@ -131,9 +156,9 @@ export default function Home() {
   useEffect(()=>{try{localStorage.setItem("homefit-history",JSON.stringify(history));}catch{}},[history]);
   useEffect(()=>{try{localStorage.setItem("homefit-custom",JSON.stringify(customItems));}catch{}},[customItems]);
   useEffect(()=>{document.documentElement.dataset.theme=dark?"dark":"light";localStorage.setItem("homefit-dark",String(dark));},[dark]);
-  useEffect(()=>{if(!timerOn)return;const id=window.setInterval(()=>setSeconds(s=>{if(s<=1){setTimerOn(false);say("Rest finished. Get ready for your next exercise.");return 0;}return s-1;}),1000);return()=>window.clearInterval(id);},[timerOn,voiceOn]);
-  useEffect(()=>{if(!playerOn||!playerExercise)return;const id=window.setInterval(()=>setSeconds(s=>{if(s>1)return s-1;if(coachPhase==="exercise"){setCoachPhase("rest");say("Great work. Take a ten second rest.");return 10;}if(playerIndex<playerList.length-1){const next=playerIndex+1;setPlayerIndex(next);setCoachPhase("exercise");say("Rest finished. Next exercise. "+playerList[next].name+". "+playerList[next].steps);return playerList[next].duration;}setPlayerOn(false);setCoachPhase("exercise");setCompleted(prev=>[...prev,"session-"+Date.now()]);setHistory(prev=>[{date:new Date().toLocaleDateString(),name:customName||"Guided workout",count:playerList.length},...prev].slice(0,30));say("Workout complete. Excellent work!");notify("Workout complete. Great job!");return 0;}),1000);return()=>window.clearInterval(id);},[playerOn,playerExercise,voiceOn,coachPhase,playerIndex,playerList]);
-  function say(_message:string){}
+  useEffect(()=>{if(!timerOn)return;const id=window.setInterval(()=>setSeconds(s=>{if(s<=1){setTimerOn(false);return 0;}return s-1;}),1000);return()=>window.clearInterval(id);},[timerOn]);
+  useEffect(()=>{if(!playerOn||!playerExercise)return;const id=window.setInterval(()=>setSeconds(s=>{if(s>1)return s-1;if(coachPhase==="exercise"){setCoachPhase("rest");return restDuration;}if(playerIndex<playerList.length-1){const next=playerIndex+1;setPlayerIndex(next);setCoachPhase("exercise");return playerList[next].duration;}finishPlayer();return 0;}),1000);return()=>window.clearInterval(id);},[playerOn,playerExercise,coachPhase,playerIndex,playerList,restDuration]);
+  function finishPlayer(){setPlayerOn(false);setCoachPhase("exercise");setCompleted(prev=>[...prev,"session-"+Date.now()]);setHistory(prev=>[{date:new Date().toLocaleDateString(),name:sessionName,count:playerList.length},...prev].slice(0,30));notify("Workout complete. Great job!");}
   function notify(message:string){setToast(message);window.setTimeout(()=>setToast(""),2400);}
   async function restoreBackup(file:File){
     try{
@@ -160,8 +185,9 @@ export default function Home() {
       if(backupInput.current)backupInput.current.value="";
     }
   }
-  function openPlayer(list:Exercise[],index=0){if(!list.length){notify("This is a recovery day. Enjoy your rest.");return;}setPlayerList(list);setPlayerIndex(index);setSeconds(list[index].duration);setPlayerOn(false);setCoachPhase("exercise");setTab("Coach");say("Welcome to your workout. "+list[index].name+". "+list[index].steps);}
-  function nextExercise(){setCoachPhase("exercise");if(playerIndex<playerList.length-1){const next=playerIndex+1;setPlayerIndex(next);setSeconds(playerList[next].duration);setPlayerOn(false);say("Next exercise. "+playerList[next].name+". "+playerList[next].steps);}else{setPlayerOn(false);setCompleted(prev=>[...prev,"session-"+Date.now()]);setHistory(prev=>[{date:new Date().toLocaleDateString(),name:customName||"Guided workout",count:playerList.length},...prev].slice(0,30));say("Workout complete. Excellent work!");notify("Workout complete. Great job!");}}
+  function openPlayer(list:Exercise[],index=0,name="Guided workout"){if(!list.length){notify("This is a recovery day. Enjoy your rest.");return;}setSessionName(name);setPlayerList(list);setPlayerIndex(index);setSeconds(list[index].duration);setPlayerOn(false);setCoachPhase("exercise");setTab("Coach");}
+  function nextExercise(){if(playerIndex<playerList.length-1){const next=playerIndex+1;setPlayerIndex(next);setCoachPhase("exercise");setSeconds(playerList[next].duration);setPlayerOn(false);}else finishPlayer();}
+  function startChallenge(challenge:Challenge,levelName:string,day:number){const names=challenge.plans[levelName]?.[day]||[];const list=names.map(n=>exercises.find(e=>e.name===n)).filter((e):e is Exercise=>!!e);openPlayer(list,0,challenge.name+" · Day "+(day+1));}
   const today=weekly[(new Date().getDay()+6)%7];
   const currentDay=weekly[dayIndex];
   return <main className="app-shell">
