@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Exercise3D from "./components/Exercise3D";
 
 type Exercise = { name: string; category: string; level: string; description: string; steps: string; duration: number; sets: string };
@@ -76,6 +76,7 @@ export default function Home() {
   const [dark,setDark] = useState(false);
   const [userId,setUserId] = useState("");
   const [profileOpen,setProfileOpen] = useState(false);
+  const backupInput = useRef<HTMLInputElement>(null);
   const filtered = useMemo(()=>exercises.filter(e=>e.category===category && (level==="All"||e.level===level)),[category,level]);
   const playerExercise = playerList[playerIndex];
   const selectedProgram = programs.find(p=>p.name===program) || programs[1];
@@ -89,6 +90,31 @@ export default function Home() {
   useEffect(()=>{if(!playerOn||!playerExercise)return;const id=window.setInterval(()=>setSeconds(s=>{if(s>1)return s-1;if(coachPhase==="exercise"){setCoachPhase("rest");say("Great work. Take a ten second rest.");return 10;}if(playerIndex<playerList.length-1){const next=playerIndex+1;setPlayerIndex(next);setCoachPhase("exercise");say("Rest finished. Next exercise. "+playerList[next].name+". "+playerList[next].steps);return playerList[next].duration;}setPlayerOn(false);setCoachPhase("exercise");setCompleted(prev=>[...prev,"session-"+Date.now()]);setHistory(prev=>[{date:new Date().toLocaleDateString(),name:customName||"Guided workout",count:playerList.length},...prev].slice(0,30));say("Workout complete. Excellent work!");notify("Workout complete. Great job!");return 0;}),1000);return()=>window.clearInterval(id);},[playerOn,playerExercise,voiceOn,coachPhase,playerIndex,playerList]);
   function say(message:string){if(!voiceOn||!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(message);utterance.rate=0.95;window.speechSynthesis.speak(utterance);}
   function notify(message:string){setToast(message);window.setTimeout(()=>setToast(""),2400);}
+  async function restoreBackup(file:File){
+    try{
+      const data=JSON.parse(await file.text());
+      if(!data||data.app!=="HomeFit"||!Array.isArray(data.completed)||!Array.isArray(data.history))throw new Error("This file is not a valid HomeFit backup.");
+      if(!data.completed.every((x:any)=>typeof x==="string"))throw new Error("The backup contains invalid workout records.");
+      if(!data.history.every((x:any)=>x&&typeof x.date==="string"&&typeof x.name==="string"&&Number.isFinite(x.count)))throw new Error("The backup contains invalid workout history.");
+      if(data.customItems!==undefined&&(!Array.isArray(data.customItems)||!data.customItems.every((x:any)=>typeof x==="string")))throw new Error("The backup contains invalid custom workouts.");
+      if(data.goal!==undefined&&typeof data.goal!=="string")throw new Error("The backup contains an invalid goal.");
+      if(data.program!==undefined&&typeof data.program!=="string")throw new Error("The backup contains an invalid programme.");
+      setCompleted(data.completed);
+      setHistory(data.history.slice(0,100));
+      if(Array.isArray(data.customItems))setCustomItems(data.customItems);
+      if(typeof data.goal==="string"&&goals.includes(data.goal))setGoal(data.goal);
+      if(typeof data.program==="string"&&programs.some(p=>p.name===data.program))setProgram(data.program);
+      if(typeof data.reminder==="boolean"){setReminder(data.reminder);localStorage.setItem("homefit-reminder",String(data.reminder));}
+      if(typeof data.dark==="boolean"){setDark(data.dark);localStorage.setItem("homefit-dark",String(data.dark));}
+      if(typeof data.userId==="string"&&/^HF-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(data.userId)){localStorage.setItem("homefit-user-id",data.userId);setUserId(data.userId);}
+      notify("Backup restored successfully!");
+      setProfileOpen(false);
+    }catch(error){
+      notify(error instanceof Error?error.message:"Couldn't restore this backup.");
+    }finally{
+      if(backupInput.current)backupInput.current.value="";
+    }
+  }
   function openPlayer(list:Exercise[],index=0){if(!list.length){notify("This is a recovery day. Enjoy your rest.");return;}setPlayerList(list);setPlayerIndex(index);setSeconds(list[index].duration);setPlayerOn(false);setCoachPhase("exercise");setTab("Coach");say("Welcome to your workout. "+list[index].name+". "+list[index].steps);}
   function nextExercise(){setCoachPhase("exercise");if(playerIndex<playerList.length-1){const next=playerIndex+1;setPlayerIndex(next);setSeconds(playerList[next].duration);setPlayerOn(false);say("Next exercise. "+playerList[next].name+". "+playerList[next].steps);}else{setPlayerOn(false);setCompleted(prev=>[...prev,"session-"+Date.now()]);setHistory(prev=>[{date:new Date().toLocaleDateString(),name:customName||"Guided workout",count:playerList.length},...prev].slice(0,30));say("Workout complete. Excellent work!");notify("Workout complete. Great job!");}}
   const today=weekly[(new Date().getDay()+6)%7];
@@ -108,6 +134,6 @@ export default function Home() {
     {tab==="Settings"&&<section className="section page-section"><p className="eyebrow">PERSONALISE HOMEFIT</p><h2>Your training preferences.</h2><p className="section-intro">Adjust your coaching experience and create your own workout.</p><div className="settings-list"><div><span><b>Voice coach</b><small>Spoken exercise instructions</small></span><button className={"switch "+(voiceOn?"switch-on":"")} onClick={()=>setVoiceOn(v=>!v)}>{voiceOn?"ON":"OFF"}</button></div><div><span><b>Workout reminders</b><small>Save a daily reminder preference on this device</small></span><button className={"switch "+(reminder?"switch-on":"")} onClick={()=>{setReminder(v=>!v);localStorage.setItem("homefit-reminder",String(!reminder));notify(!reminder?"Reminder preference saved":"Reminders turned off");}}>{reminder?"ON":"OFF"}</button></div><div><span><b>Dark appearance</b><small>Switch to a darker workout screen</small></span><button className={"switch "+(dark?"switch-on":"")} onClick={()=>setDark(v=>!v)}>{dark?"ON":"OFF"}</button></div></div><div className="custom-builder"><p className="eyebrow">BUILD YOUR OWN SESSION</p><h3>Custom workout</h3><input value={customName} onChange={e=>setCustomName(e.target.value)} aria-label="Workout name" placeholder="Workout name"/><div className="custom-options">{exercises.slice(0,12).map(e=><label key={e.name}><input type="checkbox" checked={customItems.includes(e.name)} onChange={ev=>setCustomItems(v=>ev.target.checked?[...v,e.name]:v.filter(n=>n!==e.name))}/>{e.name}</label>)}</div><button className="primary" disabled={!customItems.length} onClick={()=>openPlayer(customItems.map(n=>exercises.find(e=>e.name===n)).filter((e):e is Exercise=>!!e))}>Start custom workout ({customItems.length}) ↗</button></div></section>}
     <footer><span>HOMEFIT <b>·</b> BUILD HEALTHY HABITS</span><span>Progress, not perfection.</span></footer>
     {selectedExercise&&<div className="modal-backdrop" onClick={()=>setSelectedExercise(null)}><div className="exercise-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelectedExercise(null)}>×</button><span className="tag">{selectedExercise.category.toUpperCase()} · {selectedExercise.level.toUpperCase()}</span><h2>{selectedExercise.name}</h2><p>{selectedExercise.description}</p><h4>How to do it</h4><p>{selectedExercise.steps}</p><p className="modal-sets">{selectedExercise.sets}</p><Exercise3D exercise={selectedExercise.name} /><button className="primary" onClick={()=>{openPlayer([selectedExercise]);setSelectedExercise(null);}}>Start with coach ↗</button></div></div>}
-    {profileOpen&&<div className="modal-backdrop" onClick={()=>setProfileOpen(false)}><div className="exercise-modal profile-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setProfileOpen(false)}>×</button><span className="tag">YOUR HOMEFIT PROFILE</span><h2>Your device ID</h2><div className="homefit-id">{userId||"Creating your ID..."}</div><p>This ID labels your HomeFit profile on this device. Your workouts and settings stay in this browser. The ID is not an online login and does not sync to other devices yet.</p><button className="primary" onClick={()=>{const data={app:"HomeFit",version:1,userId,completed,history,goal,program,customItems,reminder,dark,exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="homefit-backup.json";a.click();URL.revokeObjectURL(url);notify("Your HomeFit backup has been downloaded.");}}>Download my backup ↓</button></div></div>}{toast&&<div className="toast">{toast}</div>}
+    {profileOpen&&<div className="modal-backdrop" onClick={()=>setProfileOpen(false)}><div className="exercise-modal profile-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setProfileOpen(false)}>×</button><span className="tag">YOUR HOMEFIT PROFILE</span><h2>Your device ID</h2><div className="homefit-id">{userId||"Creating your ID..."}</div><p>This ID labels your HomeFit profile on this device. Your workouts and settings stay in this browser. The ID is not an online login and does not sync to other devices yet.</p><button className="primary" onClick={()=>{const data={app:"HomeFit",version:1,userId,completed,history,goal,program,customItems,reminder,dark,exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="homefit-backup.json";a.click();URL.revokeObjectURL(url);notify("Your HomeFit backup has been downloaded.");}}>Download my backup ↓</button><input ref={backupInput} type="file" accept=".json,application/json" hidden onChange={e=>{const file=e.target.files?.[0];if(file)void restoreBackup(file);}}/><button className="outline-button" onClick={()=>backupInput.current?.click()}>Restore a backup ↑</button><p className="backup-note">Choose a HomeFit backup JSON file. Restoring replaces the saved workouts and settings in this browser.</p></div></div>}{toast&&<div className="toast">{toast}</div>}
   </main>;
 }
