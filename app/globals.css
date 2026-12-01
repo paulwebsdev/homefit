@@ -19,3 +19,65 @@ html[data-theme=dark] .exercise-3d-custom select{background:#26382b;color:#edf3e
 @media(max-width:420px){.exercise-3d-custom{gap:5px;padding:8px}.exercise-3d-custom select{font-size:9px;padding:7px 3px}}
 
 .backup-note{font-size:11px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+
+/* Professional exercise library refresh */
+.library-page{padding-top:12px}
+.library-header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}
+.library-header h2{font:800 clamp(29px,4vw,38px)/1.1 Manrope;letter-spacing:-1.5px;margin:0}
+.library-header .section-intro{margin:10px 0 0;max-width:560px}
+.library-count{min-width:88px;height:78px;border:1px solid var(--line);border-radius:13px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.library-count strong{font:800 27px Manrope;color:var(--deep)}
+.library-count span,.filter-label{font-size:9px;letter-spacing:1.5px;font-weight:800;color:var(--muted)}
+.library-search{height:50px;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid var(--line);border-radius:11px;background:#fff;margin-bottom:22px}
+.library-search>span{font-size:24px;color:#8b9988}
+.library-search input{border:0;outline:0;background:transparent;width:100%;font:500 13px "DM Sans";color:var(--ink)}
+.library-filter-block{margin:0 0 17px}
+.filter-label{margin-bottom:10px}
+.filter-chips{display:flex;gap:8px;overflow-x:auto;padding:1px 0 5px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:11px;font-weight:600;color:#657064;cursor:pointer;white-space:nowrap}
+.chip.active-chip{background:var(--deep);border-color:var(--deep);color:#fff}
+.level-chips .chip{padding:8px 17px}
+.library-results-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 14px}
+.library-results-heading h3{font:800 19px Manrope;margin:0 0 4px}
+.library-results-heading p{font-size:11px;color:var(--muted);margin:0}
+.equipment-select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 11px;font-size:11px;color:var(--ink);max-width:150px}
+.professional-exercise-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.pro-library-card{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff;box-shadow:0 3px 12px rgba(30,50,35,.025);transition:transform .18s ease,box-shadow .18s ease}
+.pro-library-card:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(30,50,35,.08)}
+.pro-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exercise-category-label{font-size:9px;letter-spacing:.5px;color:#71806e;font-weight:700}
+.level-pill{border-radius:999px;padding:5px 8px;font-size:9px;font-weight:800;background:#eef3e8;color:#617b4c}
+.level-beginner{background:#edf5e8;color:#52773d}
+.level-intermediate{background:#fff4df;color:#9b6b1d}
+.level-advanced{background:#fbe9e6;color:#a34c40}
+.exercise-card-art{height:95px;margin:13px 0 12px;border-radius:10px;background:linear-gradient(135deg,#eef4e9,#e1ebd9);display:grid;place-items:center;overflow:hidden}
+.exercise-card-art span{font-size:42px;font-weight:500;color:#6d8a58}
+.pro-library-card h3{font:800 16px Manrope;letter-spacing:-.35px;margin:0 0 6px}
+.pro-library-card>p{font-size:11px;line-height:1.5;color:var(--muted);margin:0;min-height:48px}
+.pro-card-meta{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 8px;color:#7b8778;font-size:9px}
+.pro-card-sets{font-size:10px;font-weight:700;color:#4e5f4d;border-top:1px solid var(--line);padding-top:10px}
+.pro-card-actions{display:flex;align-items:center;gap:7px;margin-top:12px}
+.pro-card-actions .outline-button,.pro-card-actions .card-start{flex:1;margin:0;padding:10px 7px;font-size:10px;text-align:center}
+.pro-card-actions .card-start{border:0;border-radius:7px;background:var(--deep);color:white;font-weight:700;cursor:pointer}
+.library-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 20px}
+.library-empty span{font-size:12px;color:var(--muted)}
+.exercise-detail-meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.exercise-detail-meta span{border-radius:999px;background:#edf3e8;color:#58734a;padding:6px 10px;font-size:10px;font-weight:700}
+.exercise-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.guide-section{background:#f7f9f5;border:1px solid #e8eee3;border-radius:10px;padding:13px}
+.guide-step{font-size:8px;letter-spacing:1.3px;font-weight:800;color:#789064}
+.guide-section h4{font:800 13px Manrope;margin:7px 0 6px}
+.guide-section p{font-size:11px;line-height:1.6;color:#637064;margin:0}
+.guide-warning{background:#fff8ed;border-color:#f1e7d4}
+.guide-warning .guide-step{color:#a47b3d}
+html[data-theme=dark] .library-count,html[data-theme=dark] .library-search,html[data-theme=dark] .chip,html[data-theme=dark] .equipment-select,html[data-theme=dark] .pro-library-card{background:#1c2a21;color:#edf4e9;border-color:#354638}
+html[data-theme=dark] .library-count strong,html[data-theme=dark] .pro-library-card h3{color:#edf4e9}
+html[data-theme=dark] .exercise-card-art{background:linear-gradient(135deg,#293b2d,#344b37)}
+html[data-theme=dark] .exercise-card-art span{color:#c0dc9b}
+html[data-theme=dark] .pro-card-sets{color:#c4d2bd;border-color:#354638}
+html[data-theme=dark] .guide-section{background:#1d2b22;border-color:#354638}
+html[data-theme=dark] .guide-section p{color:#c1cebf}
+html[data-theme=dark] .guide-warning{background:#30291e;border-color:#51422a}
+html[data-theme=dark] .exercise-detail-meta span{background:#293c2b;color:#c8dfa9}
+@media(max-width:900px){.professional-exercise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.library-header{align-items:flex-start}.library-count{min-width:70px;height:66px}.library-count strong{font-size:23px}.professional-exercise-grid{grid-template-columns:1fr;gap:11px}.pro-library-card{padding:14px}.exercise-card-art{height:78px;margin:10px 0}.pro-library-card>p{min-height:0}.exercise-guide-grid{grid-template-columns:1fr}.library-results-heading{align-items:flex-end}.equipment-select{max-width:135px}.library-search{height:48px}}
