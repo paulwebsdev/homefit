@@ -17,3 +17,5 @@ html[data-theme=dark] .exercise-3d-custom{background:#1b2920;border-color:#33443
 html[data-theme=dark] .exercise-3d-custom label{color:#c4d1bd}
 html[data-theme=dark] .exercise-3d-custom select{background:#26382b;color:#edf3e8;border-color:#465b49}
 @media(max-width:420px){.exercise-3d-custom{gap:5px;padding:8px}.exercise-3d-custom select{font-size:9px;padding:7px 3px}}
+
+.backup-note{font-size:11px;line-height:1.5;color:var(--muted);margin:8px 0 0}
