@@ -193,9 +193,9 @@ export default function Home() {
       if(backupInput.current)backupInput.current.value="";
     }
   }
-  function openPlayer(list:Exercise[],index=0,name="Guided workout"){if(!list.length){notify("This is a recovery day. Enjoy your rest.");return;}const warm=exercises.find(e=>e.name==="Arm Circles");const hinge=exercises.find(e=>e.name==="Standing Hip Hinge");const cool=exercises.find(e=>e.name==="Standing Quad Stretch");const prepared=includePrep?[...(warm?[warm]:[]),...(hinge?[hinge]:[]),...list,...(cool?[cool]:[])]:list;setSessionName(name);setPlayerList(prepared);setPlayerIndex(index);setSeconds(prepared[index].duration);setPlayerOn(false);setCoachPhase("exercise");setTab("Coach");}
+  function openPlayer(list:Exercise[],index=0,name="Guided workout"){if(!list.length){notify("This is a recovery day. Enjoy your rest.");return;}const warm=exercises.find(e=>e.name==="Arm Circles");const hinge=exercises.find(e=>e.name==="Standing Hip Hinge");const cool=exercises.find(e=>e.name==="Standing Quad Stretch");const prepared=includePrep?[...(warm?[warm]:[]),...(hinge?[hinge]:[]),...list,...(cool?[cool]:[])]:list;setPendingChallenge(null);setSessionName(name);setPlayerList(prepared);setPlayerIndex(index);setSeconds(prepared[index].duration);setPlayerOn(false);setCoachPhase("exercise");setTab("Coach");}
   function nextExercise(){if(playerIndex<playerList.length-1){const next=playerIndex+1;setPlayerIndex(next);setCoachPhase("exercise");setSeconds(playerList[next].duration);setPlayerOn(false);}else finishPlayer();}
-  function startChallenge(challenge:Challenge,levelName:string,day:number){const names=challenge.plans[levelName]?.[day]||[];const list=names.map(n=>exercises.find(e=>e.name===n)).filter((e):e is Exercise=>!!e);setPendingChallenge({id:challenge.id,level:levelName,day});openPlayer(list,0,challenge.name+" · Day "+(day+1));}
+  function startChallenge(challenge:Challenge,levelName:string,day:number){const names=challenge.plans[levelName]?.[day]||[];const list=names.map(n=>exercises.find(e=>e.name===n)).filter((e):e is Exercise=>!!e);openPlayer(list,0,challenge.name+" · Day "+(day+1));setPendingChallenge({id:challenge.id,level:levelName,day});}
   const today=weekly[(new Date().getDay()+6)%7];
   const currentDay=weekly[dayIndex];
   const activityDates=new Set(history.map(h=>h.dateKey||"").filter(Boolean));
