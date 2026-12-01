@@ -85,3 +85,33 @@ html[data-theme=dark] .exercise-detail-meta span{background:#293c2b;color:#c8dfa
 .coach-cue{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
 .coach-cue strong{font-size:8px;letter-spacing:1.2px;color:#718b5c}
 .coach-cue p{margin:4px 0 0!important;font-size:11px;line-height:1.55}
+
+/* HomeFit challenges and guided timer */
+.challenge-section{margin:38px 0 30px}
+.challenge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.challenge-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:0 4px 16px rgba(30,50,35,.035)}
+.challenge-card-top{display:flex;justify-content:space-between;align-items:center}
+.challenge-icon{width:38px;height:38px;border-radius:11px;background:#edf4e7;color:#66834a;display:grid;place-items:center;font-size:22px}
+.challenge-card h3{font:800 19px Manrope;margin:15px 0 6px}
+.challenge-card>p{font-size:11px;line-height:1.55;color:var(--muted);min-height:35px;margin:0 0 15px}
+.challenge-level{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:8px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+.challenge-level select{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff;color:var(--ink);font-size:10px}
+.challenge-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:15px 0 10px}
+.challenge-days button{border:1px solid var(--line);border-radius:8px;background:#f8faf6;color:var(--ink);padding:9px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.challenge-days button b{font:800 16px Manrope}
+.challenge-days button span{font-size:7px;letter-spacing:1px;color:var(--muted)}
+.challenge-days button:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+.challenge-days button:hover span{color:#e0ead7}
+.challenge-card>small{font-size:9px;color:var(--muted)}
+.coach-progress-track{height:5px;background:rgba(255,255,255,.35);border-radius:20px;overflow:hidden;width:78%;margin:16px auto 0}
+.coach-progress-track i{height:100%;display:block;background:#fff;border-radius:20px;transition:width .25s ease}
+.rest-duration{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0}
+.rest-duration span{width:100%;font-size:8px;letter-spacing:1px;font-weight:800;color:var(--muted);margin-bottom:2px}
+.rest-duration button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 11px;font-size:10px;color:var(--ink);cursor:pointer}
+.rest-duration button.selected-rest{background:var(--deep);border-color:var(--deep);color:#fff}
+.coach-controls{flex-wrap:wrap}
+.settings-value{font-size:9px;letter-spacing:1px;font-weight:800;color:#6b854e}
+html[data-theme=dark] .challenge-card,html[data-theme=dark] .challenge-level select,html[data-theme=dark] .rest-duration button{background:#1b2920;color:#edf3e8;border-color:#334438}
+html[data-theme=dark] .challenge-days button{background:#26382b;color:#edf3e8;border-color:#3c5140}
+html[data-theme=dark] .challenge-icon{background:#293c2b;color:#c8dfa9}
+@media(max-width:760px){.challenge-grid{grid-template-columns:1fr}.challenge-card{padding:16px}.challenge-card>p{min-height:0}.coach-progress-track{width:85%}}
