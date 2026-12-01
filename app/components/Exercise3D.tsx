@@ -74,7 +74,7 @@ export default function Exercise3D({ exercise, compact = false }: Props) {
         const limbs:any = {
           upperArmL:makeSegment(.078,skin),upperArmR:makeSegment(.078,skin),
           forearmL:makeSegment(.065,skin),forearmR:makeSegment(.065,skin),
-          thighL:makeSegment(bodyStyle==="female"?.115:.105,shorts),thighR:makeSegment(bodyStyle==="female"?.115:.105,shorts),
+          thighL:makeSegment(bodyStyle==="female" ? .115 : .105,shorts),thighR:makeSegment(bodyStyle==="female" ? .115 : .105,shorts),
           shinL:makeSegment(.078,skin),shinR:makeSegment(.078,skin)
         };
         const feet = [-1,1].map(()=>addMesh(new THREE.BoxGeometry(.18,.1,.34),shoe));
@@ -128,12 +128,12 @@ export default function Exercise3D({ exercise, compact = false }: Props) {
           }
           const mid=shoulder.clone().add(hip).multiplyScalar(.5);
           torso.position.copy(mid);torso.quaternion.setFromUnitVectors(v(0,1),new THREE.Vector3().subVectors(shoulder,hip).normalize());
-          torso.scale.set(1,new THREE.Vector3().subVectors(shoulder,hip).length()/(bodyStyle==="female"?.82:.86),1);
+          torso.scale.set(1,new THREE.Vector3().subVectors(shoulder,hip).length()/(bodyStyle==="female" ? .82 : .86),1);
           torso.rotation.z=bodyRotation;
-          chest.position.copy(shoulder).add(v(0,-.19));chest.scale.set(bodyStyle==="female"?.29:.32,.27,.19);
-          pelvis.position.copy(hip);pelvis.scale.set(bodyStyle==="female"?.29:.25,.19,.18);
+          chest.position.copy(shoulder).add(v(0,-.19));chest.scale.set(bodyStyle==="female" ? .29 : .32,.27,.19);
+          pelvis.position.copy(hip);pelvis.scale.set(bodyStyle==="female" ? .29 : .25,.19,.18);
           head.position.copy(headP);neck.position.copy(neckP);
-          hair.position.copy(headP).add(v(0,.105,-.005));fringe.position.copy(headP).add(v(0,.12,.14));fringe.scale.set(bodyStyle==="female"?.17:.12,.08,.08);
+          hair.position.copy(headP).add(v(0,.105,-.005));fringe.position.copy(headP).add(v(0,.12,.14));fringe.scale.set(bodyStyle==="female" ? .17 : .12,.08,.08);
           eyes[0].position.copy(headP).add(v(-.075,.015,.18));eyes[1].position.copy(headP).add(v(.075,.015,.18));
           nose.position.copy(headP).add(v(0,-.035,.195));ears[0].position.copy(headP).add(v(-.195,-.005,0));ears[1].position.copy(headP).add(v(.195,-.005,0));
           setSegment(limbs.upperArmL,shoulder.clone().add(v(-.22,-.02)),lElbow);setSegment(limbs.forearmL,lElbow,lHand);
