@@ -53,6 +53,20 @@ export default function Exercise3D({ exercise, compact = false }: Props) {
         const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 20), skin);
         head.castShadow = true; scene.add(head);
         const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.14, 12), skin); scene.add(neck);
+        // Simple facial features and hair give the procedural character a clearer human silhouette.
+        const hairMat = new THREE.MeshStandardMaterial({ color: 0x30251f, roughness: 0.9 });
+        const eyeMat = new THREE.MeshStandardMaterial({ color: 0x241b18, roughness: 0.55 });
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.205, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+        const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 10), eyeMat);
+        const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 10), eyeMat);
+        const nose = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 10), skin);
+        const leftEar = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), skin);
+        const rightEar = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), skin);
+        scene.add(hair, leftEye, rightEye, nose, leftEar, rightEar);
+        const shoeSoleMat = new THREE.MeshStandardMaterial({ color: 0x526356, roughness: 0.9 });
+        const leftSole = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.035, 0.33), shoeSoleMat);
+        const rightSole = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.035, 0.33), shoeSoleMat);
+        scene.add(leftSole, rightSole);
 
         const makeLimb = (radius: number, material: any) => {
           const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.82, radius, 1, 12), material);
@@ -122,13 +136,22 @@ export default function Exercise3D({ exercise, compact = false }: Props) {
             rotation=Math.sin(t*1.4)*.08;
           }
           torso.position.copy(hip).add(shoulder).multiplyScalar(.5);torso.quaternion.setFromUnitVectors(v(0,1,0),new THREE.Vector3().subVectors(shoulder,hip).normalize());torso.scale.set(1,new THREE.Vector3().subVectors(shoulder,hip).length()/0.83,1);
-          torso.rotation.z += rotation;
+          torso.rotation.z = rotation;
           pelvis.position.copy(hip);head.position.copy(headP);neck.position.copy(neckP);
+          hair.position.copy(headP).add(v(0,0.105,-0.005));
+          leftEye.position.copy(headP).add(v(-0.075,0.015,0.178));
+          rightEye.position.copy(headP).add(v(0.075,0.015,0.178));
+          nose.position.copy(headP).add(v(0,-0.035,0.195));
+          leftEar.position.copy(headP).add(v(-0.195,-0.005,0));
+          rightEar.position.copy(headP).add(v(0.195,-0.005,0));
           setLimb("leftArm",shoulder.clone().add(v(-.22,-.02,0)),lElbow,lHand);
           setLimb("rightArm",shoulder.clone().add(v(.22,-.02,0)),rElbow,rHand);
           setLimb("leftThigh",lHip,lKnee,lAnkle);setLimb("rightThigh",rHip,rKnee,rAnkle);
           limbs.leftFoot.position.copy(lAnkle).add(v(0,-.015,.12));limbs.rightFoot.position.copy(rAnkle).add(v(0,-.015,.12));
+          leftSole.position.copy(lAnkle).add(v(0,-0.065,0.12));
+          rightSole.position.copy(rAnkle).add(v(0,-0.065,0.12));
           limbs.leftFoot.rotation.x=limbs.rightFoot.rotation.x=0;
+          leftSole.rotation.x=rightSole.rotation.x=0;
         };
         const resize=()=>{if(!root.clientWidth)return;const w=root.clientWidth,h=root.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
         observer=new ResizeObserver(resize);observer.observe(root);resize();
