@@ -97,7 +97,7 @@ const weekly = [
 
 export default function Home() {
   const [tab,setTab] = useState("Home");
-  const [category,setCategory] = useState("Abs & Six-Pack");
+  const [category,setCategory] = useState("All");
   const [level,setLevel] = useState("All");
   const [searchTerm,setSearchTerm] = useState("");
   const [equipmentFilter,setEquipmentFilter] = useState("All equipment");
