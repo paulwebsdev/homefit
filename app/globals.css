@@ -248,3 +248,7 @@ html[data-theme=dark] .library-count,html[data-theme=dark] .library-search,html[
 html[data-theme=dark] .coach-exercise-image{background:#172a46}
 html[data-theme=dark] .coach-exercise-image img{mix-blend-mode:normal}
 @media(max-width:650px){.coach-exercise-image{height:170px}}
+
+
+/* Appearance selector: default, dark, or follow device */
+.theme-setting{align-items:center!important}.theme-options{display:flex;gap:7px;flex-wrap:wrap}.theme-option{min-width:72px;border:1px solid var(--line);border-radius:10px;background:#f4f7fc;color:var(--ink);padding:9px 12px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}.theme-option b{font-size:10px}.theme-option small{font-size:8px;color:var(--muted)}.theme-option-active{background:#e8f1ff;border-color:#155eef;color:#155eef;box-shadow:0 0 0 1px #155eef22}html[data-theme=dark] .theme-option{background:#1b2b45;color:#eaf1ff;border-color:#334968}html[data-theme=dark] .theme-option-active{background:#1d3d70;border-color:#60a5fa;color:#bfdbfe}@media(max-width:560px){.theme-setting{align-items:flex-start!important;flex-direction:column}.theme-options{width:100%}.theme-option{flex:1}}
