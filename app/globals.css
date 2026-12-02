@@ -149,3 +149,89 @@ html[data-theme=dark] .challenge-icon{background:#293c2b;color:#c8dfa9}
 html[data-theme=dark] .home-quick-links button,html[data-theme=dark] .progress-chart-card,html[data-theme=dark] .measurement-card,html[data-theme=dark] .recovery-card{background:#1b2920;color:#edf3e8;border-color:#334438}
 html[data-theme=dark] .prep-toggle{background:#26382b;border-color:#334438}
 @media(max-width:650px){.measurement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-quick-links{display:grid;grid-template-columns:1fr}.prep-toggle{align-items:flex-start;flex-direction:column}.challenge-progress{flex-wrap:wrap}.activity-bars{gap:5px}}
+
+
+/* HOMEFIT BLUE REFRESH — simpler, calm and mobile-first */
+:root{--ink:#14243b;--muted:#6b7b90;--paper:#f4f7fc;--green:#9ec5ff;--deep:#155eef;--line:#e1e9f4}
+body{background:#f4f7fc;color:#14243b}
+.app-shell{max-width:1120px;padding:0 26px}
+.topbar{height:68px}
+.brand{letter-spacing:-.7px}
+.brand-mark{background:#155eef;color:#fff;border-radius:11px}
+.beta{letter-spacing:1.2px}
+.hero{padding:34px 0 28px;min-height:280px;gap:24px}
+.hero h1{font-size:clamp(34px,4.8vw,54px);letter-spacing:-2px}
+.hero h1 em{color:#155eef}
+.hero-art{background:linear-gradient(135deg,#dceaff,#edf4ff);min-height:220px;border-radius:20px}
+.sun{background:#b7d3ff}
+.figure{color:#155eef;text-shadow:12px 14px 0 #9ebff0}
+.main-nav{gap:4px;margin-bottom:26px}
+.main-nav button{padding:12px 15px;border-radius:9px 9px 0 0}
+.main-nav button.nav-active{color:#155eef;border-color:#155eef}
+.primary,.complete,.pro-card-actions .card-start{background:#155eef;border-radius:10px}
+.primary span{color:#d9e8ff}
+.stats,.workout-card,.category-card,.goal-card,.program-card,.challenge-card,.progress-chart-card,.measurement-card,.recovery-card,.pro-library-card{border-radius:16px;box-shadow:0 5px 20px rgba(31,70,130,.045)}
+.stats{border-color:#e1e9f4}
+.day.active,.chip.active-chip,.recovery-days button.recovery-selected,.rest-duration button.selected-rest{background:#155eef;border-color:#155eef}
+.category-icon,.challenge-icon{background:#e8f1ff;color:#155eef}
+.library-header h2,.page-section>h2,.section-heading h2{letter-spacing:-.8px}
+.library-search{border-radius:13px;box-shadow:0 3px 12px rgba(31,70,130,.035)}
+.chip{border-radius:10px;background:#fff;color:#52657e}
+.chip.active-chip{color:#fff}
+.library-count strong{color:#155eef}
+.pro-library-card{padding:12px;overflow:hidden}
+.exercise-card-art{height:150px;margin:10px 0 13px;border-radius:12px;background:#eaf2ff;overflow:hidden}
+.exercise-card-art img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.pro-library-card h3{font-size:15px}
+.pro-card-actions .outline-button,.outline-button{border-radius:9px}
+.pro-card-actions .card-start{border-radius:9px}
+.level-pill{border-radius:7px}
+.exercise-modal{border-radius:18px}
+.exercise-modal-image{height:220px;margin:16px 0;border-radius:14px;background:#eaf2ff;overflow:hidden;display:grid;place-items:center}
+.exercise-modal-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.guide-section{border-radius:12px}
+.coach-card,.coach-visual{border-radius:18px}
+.coach-visual{background:#155eef}
+.coach-visual .coach-symbol{color:#fff}
+.coach-progress-track i{background:#bcd6ff}
+.timer-panel{background:#eaf2ff}
+.timer-start{background:#155eef}
+.challenge-icon{background:#e8f1ff;color:#155eef}
+.challenge-days button.day-done{background:#e7f1ff;border-color:#9fc2ff;color:#155eef}
+.activity-bars i{background:#3b82f6}
+.prep-toggle{background:#edf4ff}
+.tag{background:#e8f1ff;color:#155eef}
+footer{border-color:#e1e9f4}
+html[data-theme=dark] body{background:#0c1424;color:#eaf1ff}
+html[data-theme=dark] .app-shell{--paper:#111d31;--ink:#eaf1ff;--muted:#9aabc3;--line:#263752}
+html[data-theme=dark] .brand-mark,html[data-theme=dark] .primary,html[data-theme=dark] .complete{background:#2563eb;color:white}
+html[data-theme=dark] .exercise-card-art,html[data-theme=dark] .exercise-modal-image{background:#172a46}
+html[data-theme=dark] .exercise-card-art img,html[data-theme=dark] .exercise-modal-image img{mix-blend-mode:normal}
+html[data-theme=dark] .hero-art{background:linear-gradient(135deg,#152b4a,#1a355a)}
+html[data-theme=dark] .sun{background:#234b80}
+html[data-theme=dark] .figure{color:#8dbbff;text-shadow:12px 14px 0 #1c3b65}
+html[data-theme=dark] .coach-visual{background:#1d4ed8}
+html[data-theme=dark] .timer-panel,html[data-theme=dark] .prep-toggle{background:#172a46}
+html[data-theme=dark] .tag,html[data-theme=dark] .category-icon,html[data-theme=dark] .challenge-icon{background:#1d3557;color:#a9ccff}
+html[data-theme=dark] .library-count,html[data-theme=dark] .library-search,html[data-theme=dark] .chip,html[data-theme=dark] .equipment-select,html[data-theme=dark] .pro-library-card,html[data-theme=dark] .stats,html[data-theme=dark] .workout-card,html[data-theme=dark] .category-card,html[data-theme=dark] .goal-card,html[data-theme=dark] .program-card,html[data-theme=dark] .challenge-card,html[data-theme=dark] .progress-chart-card,html[data-theme=dark] .measurement-card,html[data-theme=dark] .recovery-card{background:#14233a;color:#eaf1ff;border-color:#263752}
+@media(max-width:760px){
+ .app-shell{padding:0 15px}
+ .topbar{height:60px}
+ .beta{display:none}
+ .hero{grid-template-columns:1fr;padding:24px 0 20px;gap:16px}
+ .hero h1{font-size:35px}
+ .hero-art{min-height:145px}
+ .sun{width:110px;height:110px;top:14px;right:25%}
+ .figure{font-size:82px}
+ .main-nav{margin:0 -15px 22px;padding:0 15px;gap:3px}
+ .main-nav button{font-size:11px;padding:11px 12px}
+ .professional-exercise-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .pro-library-card{padding:10px}
+ .exercise-card-art{height:112px}
+ .pro-library-card>p{font-size:10px;min-height:52px}
+ .pro-card-meta{gap:7px;font-size:8px}
+ .pro-card-actions{gap:5px}
+ .pro-card-actions .outline-button,.pro-card-actions .card-start{font-size:9px;padding:9px 5px}
+ .exercise-modal-image{height:190px}
+}
+@media(max-width:390px){.professional-exercise-grid{grid-template-columns:1fr}.exercise-card-art{height:145px}.pro-library-card>p{min-height:0}}
